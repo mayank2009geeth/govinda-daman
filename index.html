@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Govinda Dhama — Personal Command Center</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cinzel for subtle royal headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                        devanagari: ['Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    colors: {
+                        vrindavan: {
+                            950: '#05080F',
+                            900: '#070B14',
+                            800: '#0F172A',
+                            700: '#1E293B',
+                        },
+                        peacock: {
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                        },
+                        flute: {
+                            300: '#FCD34D',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070B14;
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.07), transparent 25%),
+                radial-gradient(circle at 50% 0%, rgba(15, 23, 42, 0.9), transparent 50%);
+            background-attachment: fixed;
+            color: #F8FAFC;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .glass-card-gold {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(20, 28, 48, 0.85));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(251, 191, 36, 0.15);
+        }
+
+        .status-live-pulse {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse-emerald 2s infinite;
+        }
+
+        @keyframes pulse-emerald {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070B14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10B981;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-peacock-500/30 selection:text-flute-300">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-vrindavan-900/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <!-- Brand & Icon -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-peacock-500/20 to-flute-500/20 border border-flute-400/40 flex items-center justify-center shadow-lg shadow-peacock-500/10">
+                    <!-- Subtle Peacock Feather / Flute SVG -->
+                    <svg class="w-6 h-6 text-flute-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2C9.5 6 7 9.5 7 13a5 5 0 0 0 10 0c0-3.5-2.5-7-5-11z" stroke="#10B981"/>
+                        <circle cx="12" cy="13" r="2.2" fill="#F59E0B" stroke="#FBBF24"/>
+                        <path d="M3 19l18-10" stroke="#FBBF24" stroke-width="1.5" opacity="0.85"/>
+                        <circle cx="9" cy="15.6" r="0.6" fill="#070B14"/>
+                        <circle cx="15" cy="12.3" r="0.6" fill="#070B14"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-wide bg-gradient-to-r from-flute-300 via-flute-400 to-peacock-400 bg-clip-text text-transparent leading-none">
+                        Govinda Dhama
+                    </h1>
+                    <p class="text-[11px] text-slate-400 tracking-wider uppercase mt-0.5">Personal JEE &amp; Class 12 Command Center</p>
+                </div>
+            </div>
+
+            <!-- Live IST Clock & Sync Controls -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-vrindavan-800/90 border border-white/10 text-xs sm:text-sm font-mono">
+                    <span class="w-2 h-2 rounded-full bg-peacock-500 animate-pulse"></span>
+                    <span id="live-ist-clock" class="text-slate-200 font-medium">--:--:-- IST</span>
+                </div>
+
+                <span id="sync-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                    Snapshot Mode
+                </span>
+
+                <!-- Auto-sync countdown & pause/resume toggle -->
+                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-vrindavan-800/90 border border-white/10 text-[11px] font-mono text-slate-300">
+                    <span id="auto-sync-indicator" class="w-1.5 h-1.5 rounded-full bg-peacock-400"></span>
+                    <span id="auto-sync-countdown">Auto-sync in 30s</span>
+                    <button id="auto-sync-toggle-btn" onclick="toggleAutoSync()" class="ml-1 pl-1.5 border-l border-white/15 text-flute-300 hover:text-flute-200 font-sans font-semibold transition">
+                        Pause
+                    </button>
+                </div>
+
+                <button id="sync-sheet-btn" onclick="syncGoogleSheet(true)" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-peacock-600 to-peacock-500 hover:from-peacock-500 hover:to-peacock-400 text-slate-950 font-semibold text-xs sm:text-sm transition-all shadow-lg shadow-peacock-500/20 active:scale-95">
+                    <svg id="sync-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                        <polyline points="21 3 21 9 15 9"/>
+                    </svg>
+                    <span>Sync Sheet</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+        <!-- SECTION 1: SANKALPA -->
+        <section id="sankalpa" class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-flute-400 flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-flute-500/20 text-flute-300 text-xs font-sans">1</span>
+                    Sankalpa &amp; Daily Tasks
+                </h2>
+                <span class="text-xs text-slate-400 hidden sm:inline">6-Hour Rotating Gita Guidance &bull; Live IST Status</span>
+            </div>
+
+            <!-- Bhagavad Gita Shloka Card -->
+            <div class="glass-card-gold rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-flute-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-2 max-w-4xl">
+                        <div class="flex items-center gap-2">
+                            <span id="shloka-ref" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-flute-500/20 text-flute-300 border border-flute-500/30">
+                                Bhagavad Gita 2.47
+                            </span>
+                            <span class="text-[11px] text-peacock-400 uppercase tracking-wider font-medium">Karma Yoga</span>
+                        </div>
+                        <p id="shloka-sanskrit" class="font-devanagari text-lg sm:text-xl font-semibold text-flute-300 leading-relaxed">
+                            कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥
+                        </p>
+                        <p id="shloka-translit" class="text-xs sm:text-sm italic text-slate-300">
+                            Karmaṇy-evādhikāras te mā phaleṣhu kadāchana; mā karma-phala-hetur bhūr mā te saṅgo ’stvakarmaṇi.
+                        </p>
+                        <p id="shloka-meaning" class="text-sm text-slate-200 leading-relaxed">
+                            You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions. Never consider yourself the cause of the results, nor be attached to inaction.
+                        </p>
+                    </div>
+                    <div class="flex md:flex-col items-center gap-2 shrink-0">
+                        <button onclick="nextShloka()" class="px-4 py-2 rounded-xl bg-vrindavan-800 hover:bg-vrindavan-700 border border-flute-400/30 text-flute-300 text-xs font-medium transition-all flex items-center gap-2 active:scale-95">
+                            <span>Next Shloka</span>
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Tasks Table -->
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-vrindavan-800/40">
+                    <h3 class="text-sm font-semibold text-slate-100">Daily Tasks <span class="text-slate-400 font-normal text-xs ml-1">(Daily_Tasks)</span></h3>
+                    <span id="tasks-summary" class="text-xs text-peacock-400 font-medium">0 / 0 Completed</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400 bg-vrindavan-900/40">
+                                <th class="py-3 px-4 w-12 text-center">Done</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Time (IST)</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Subject</th>
+                                <th class="py-3 px-4">Task</th>
+                                <th class="py-3 px-4 text-right whitespace-nowrap">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="daily-tasks-body" class="divide-y divide-white/5 text-sm">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: TEST SERIES -->
+        <section id="test-series" class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-flute-400 flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-flute-500/20 text-flute-300 text-xs font-sans">2</span>
+                    Test Series
+                </h2>
+                <span class="text-xs text-slate-400 hidden sm:inline">Upcoming Countdowns &amp; Past Score Log</span>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-vrindavan-800/40">
+                    <h3 class="text-sm font-semibold text-slate-100">Mock Tests <span class="text-slate-400 font-normal text-xs ml-1">(Upcoming_Mock_Test)</span></h3>
+                    <span class="text-xs text-slate-400">Live IST Countdowns</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400 bg-vrindavan-900/40">
+                                <th class="py-3 px-4">Test Name</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Date</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Timings</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Marks</th>
+                                <th class="py-3 px-4 text-right whitespace-nowrap">Countdown / Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="test-series-body" class="divide-y divide-white/5 text-sm">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CHAPTER-WISE BREAKDOWN (PCM) -->
+        <section id="pcm-tracker" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-flute-400 flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-flute-500/20 text-flute-300 text-xs font-sans">3</span>
+                    Chapter-wise Breakdown (PCM)
+                </h2>
+                <div class="flex items-center gap-3 text-[11px] text-slate-400">
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Backlog</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-flute-400"></span> In Progress</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-peacock-500"></span> Completed</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5" id="pcm-grid">
+                <!-- Physics, Chemistry, Mathematics cards populated via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 4: SCHEDULED BREAK SANCTUARY -->
+        <section id="break-sanctuary" class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-flute-400 flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-flute-500/20 text-flute-300 text-xs font-sans">4</span>
+                    Scheduled Break Sanctuary
+                </h2>
+                <span class="text-xs text-slate-400 hidden sm:inline">Rest &amp; Rejuvenation</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Pomodoro / Break Timer -->
+                <div class="lg:col-span-5 glass-card rounded-2xl p-6 flex flex-col items-center justify-between text-center space-y-5">
+                    <div>
+                        <h3 class="text-sm font-semibold text-peacock-400 uppercase tracking-wider">Break / Focus Timer</h3>
+                        <p class="text-xs text-slate-400 mt-1">Step away from the desk, breathe, and reset.</p>
+                    </div>
+
+                    <div id="timer-display" class="text-5xl sm:text-6xl font-mono font-bold tracking-wider text-flute-300 py-2">
+                        15:00
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <button onclick="setBreakTimer(5)" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-vrindavan-800 hover:bg-vrindavan-700 border border-white/10 text-slate-200 transition">5m</button>
+                        <button onclick="setBreakTimer(10)" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-vrindavan-800 hover:bg-vrindavan-700 border border-white/10 text-slate-200 transition">10m</button>
+                        <button onclick="setBreakTimer(15)" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-peacock-500/20 border border-peacock-500/40 text-peacock-300 transition">15m</button>
+                        <button onclick="setBreakTimer(25)" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-vrindavan-800 hover:bg-vrindavan-700 border border-white/10 text-slate-200 transition">25m</button>
+                    </div>
+
+                    <div class="flex items-center gap-3 w-full max-w-xs">
+                        <button id="timer-toggle-btn" onclick="toggleBreakTimer()" class="flex-1 py-2.5 rounded-xl bg-peacock-600 hover:bg-peacock-500 text-slate-950 font-semibold text-sm transition active:scale-95">
+                            Start
+                        </button>
+                        <button onclick="resetBreakTimer()" class="px-4 py-2.5 rounded-xl bg-vrindavan-800 hover:bg-vrindavan-700 border border-white/10 text-slate-300 font-medium text-sm transition active:scale-95">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Embedded Ambient / Flute Music Player -->
+                <div class="lg:col-span-7 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-sm font-semibold text-flute-300">Vrindavan Ambient &amp; Bansuri Flute Player</h3>
+                            <p class="text-xs text-slate-400">Calming instrumental stream for scheduled breaks.</p>
+                        </div>
+                        <button id="player-toggle-btn" onclick="toggleYouTubePlayer()" class="px-3 py-1.5 rounded-lg bg-vrindavan-800 hover:bg-vrindavan-700 border border-flute-400/30 text-flute-300 text-xs font-medium transition">
+                            Hide Player
+                        </button>
+                    </div>
+
+                    <div id="youtube-wrapper" class="relative w-full aspect-video rounded-xl overflow-hidden border border-white/10 bg-vrindavan-950">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/qE7Z3t_H4W8?rel=0&modestbranding=1"
+                            title="Peaceful Krishna Flute Music"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-6 mt-10 text-center text-xs text-slate-500">
+        <p>Govinda Dhama &bull; Powered by Google Sheet ID <code class="text-slate-400">1ATjjUkYEpNMMJpcRMz-QOqw49cWeNage1VZUxq7BCb0</code></p>
+        <p class="mt-1">Hare Krishna &bull; Stay focused, steady, and detached from anxiety.</p>
+    </footer>
+
+    <!-- Message Toast (instead of alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-vrindavan-800 border border-peacock-500/40 text-slate-100 text-xs font-medium shadow-2xl transition-all"></div>
+
+    <script>
+        // ==========================================
+        // CONFIGURATION & STATE
+        // ==========================================
+        const SHEET_ID = '1ATjjUkYEpNMMJpcRMz-QOqw49cWeNage1VZUxq7BCb0';
+
+        // Bhagavad Gita Shlokas (6-hour rotation)
+        const SHLOKAS = [
+            {
+                ref: 'Bhagavad Gita 2.47',
+                sanskrit: 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥',
+                translit: 'Karmaṇy-evādhikāras te mā phaleṣhu kadāchana; mā karma-phala-hetur bhūr mā te saṅgo ’stvakarmaṇi.',
+                meaning: 'You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions. Never consider yourself the cause of the results, nor be attached to inaction.'
+            },
+            {
+                ref: 'Bhagavad Gita 2.38',
+                sanskrit: 'सुखदुःखे समे कृत्वा लाभालाभौ जयाजयौ। ततो युद्धाय युज्यस्व नैवं पापमवाप्स्यसि॥',
+                translit: 'Sukha-duḥkhe same kṛitvā lābhālābhau jayājayau; tato yuddhāya yujyasva naivaṁ pāpam avāpsyasi.',
+                meaning: 'Treating alike pleasure and pain, gain and loss, victory and defeat, engage yourself in your duty. Thus you will not incur sin.'
+            },
+            {
+                ref: 'Bhagavad Gita 6.5',
+                sanskrit: 'उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥',
+                translit: 'Uddhared ātmanātmānaṁ nātmānam avasādayet; ātmaiva hyātmano bandhur ātmaiva ripur ātmanaḥ.',
+                meaning: 'Elevate yourself through the power of your mind, and do not degrade yourself. The mind can be the friend and also the enemy of the self.'
+            },
+            {
+                ref: 'Bhagavad Gita 3.19',
+                sanskrit: 'तस्मादसक्तः सततं कार्यं कर्म समाचर। असक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः॥',
+                translit: 'Tasmād asaktaḥ satataṁ kāryaṁ karma samāchara; asakto hyācharan karma param āpnoti pūruṣhaḥ.',
+                meaning: 'Therefore, without attachment, constantly perform your duty properly. By working without attachment, one attains the Supreme.'
+            }
+        ];
+
+        // Realistic Fallback Data for Daily_Tasks
+        let dailyTasks = [
+            { start: '06:00', end: '08:00', subject: 'Physics', task: 'Electrostatics — Gauss Law & PYQs (25 Qs)', completed: false },
+            { start: '09:00', end: '11:30', subject: 'Mathematics', task: 'Calculus — Definite Integration Properties & Practice', completed: false },
+            { start: '12:00', end: '13:30', subject: 'Chemistry', task: 'Organic — Aldehydes & Ketones Mechanisms', completed: false },
+            { start: '15:00', end: '17:00', subject: 'Physics', task: 'Rotational Motion Backlog Revision', completed: false },
+            { start: '17:30', end: '19:30', subject: 'Mathematics', task: 'Vectors & 3D Geometry JEE Main Archive', completed: false },
+            { start: '20:30', end: '22:00', subject: 'Chemistry', task: 'NCERT Inorganic Quick Revision (p-Block)', completed: false }
+        ];
+
+        // Realistic Fallback Data for Upcoming_Mock_Test
+        let mockTests = [
+            { name: 'AIATS JEE Main Part Test - 04', date: '2026-12-27', time: '09:00 - 12:00', marks: '' },
+            { name: 'JEE Main Full Syllabus Mock - 01', date: '2027-01-03', time: '14:30 - 17:30', marks: '' },
+            { name: 'AIATS JEE Main Part Test - 03', date: '2026-12-13', time: '09:00 - 12:00', marks: '' },
+            { name: 'Chapter Test: Electrostatics & Capacitance', date: '2026-12-06', time: '10:00 - 11:00', marks: '76/100' }
+        ];
+
+        // PCM Chapter-wise Tracker (Defaulted to Backlog)
+        const pcmData = {
+            Physics: [
+                { year: '11th', name: 'Units, Dimensions & Kinematics', status: 'backlog' },
+                { year: '11th', name: 'Laws of Motion & Friction', status: 'backlog' },
+                { year: '11th', name: 'Work, Energy & Power', status: 'backlog' },
+                { year: '11th', name: 'Rotational Motion', status: 'backlog' },
+                { year: '11th', name: 'Gravitation & Thermodynamics', status: 'backlog' },
+                { year: '12th', name: 'Electrostatics & Capacitance', status: 'backlog' },
+                { year: '12th', name: 'Current Electricity', status: 'backlog' },
+                { year: '12th', name: 'Magnetism & EMI', status: 'backlog' },
+                { year: '12th', name: 'Ray & Wave Optics', status: 'backlog' },
+                { year: '12th', name: 'Modern Physics & Semiconductors', status: 'backlog' }
+            ],
+            Chemistry: [
+                { year: '11th', name: 'Some Basic Concepts & Atomic Structure', status: 'backlog' },
+                { year: '11th', name: 'Chemical Bonding', status: 'backlog' },
+                { year: '11th', name: 'Thermodynamics & Equilibrium', status: 'backlog' },
+                { year: '11th', name: 'GOC & Hydrocarbons', status: 'backlog' },
+                { year: '12th', name: 'Solutions & Electrochemistry', status: 'backlog' },
+                { year: '12th', name: 'Chemical Kinetics', status: 'backlog' },
+                { year: '12th', name: 'd & f Block Elements', status: 'backlog' },
+                { year: '12th', name: 'Coordination Compounds', status: 'backlog' },
+                { year: '12th', name: 'Aldehydes, Ketones & Acids', status: 'backlog' },
+                { year: '12th', name: 'Amines & Biomolecules', status: 'backlog' }
+            ],
+            Mathematics: [
+                { year: '11th', name: 'Sets, Relations & Functions', status: 'backlog' },
+                { year: '11th', name: 'Quadratic Equations & Complex Numbers', status: 'backlog' },
+                { year: '11th', name: 'Sequences, Series & Binomial', status: 'backlog' },
+                { year: '11th', name: 'Permutations & Combinations', status: 'backlog' },
+                { year: '11th', name: 'Conic Sections', status: 'backlog' },
+                { year: '12th', name: 'Matrices & Determinants', status: 'backlog' },
+                { year: '12th', name: 'Limits, Continuity & Differentiability', status: 'backlog' },
+                { year: '12th', name: 'Integrals & Differential Equations', status: 'backlog' },
+                { year: '12th', name: 'Vectors & 3D Geometry', status: 'backlog' },
+                { year: '12th', name: 'Probability', status: 'backlog' }
+            ]
+        };
+
+        let currentShlokaIdx = Math.floor(Date.now() / (6 * 60 * 60 * 1000)) % SHLOKAS.length;
+        let timerSeconds = 15 * 60;
+        let timerTotalSeconds = 15 * 60;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        // ==========================================
+        // HELPERS
+        // ==========================================
+        function getISTDate() {
+            const now = new Date();
+            const istString = now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' });
+            return new Date(istString);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        function timeToMinutes(hhmm) {
+            if (!hhmm) return -1;
+            const parts = hhmm.trim().split(':');
+            if (parts.length < 2) return -1;
+            return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+        }
+
+        // ==========================================
+        // CLOCK & SHLOKA
+        // ==========================================
+        function updateClock() {
+            const ist = getISTDate();
+            const timeStr = ist.toLocaleTimeString('en-IN', {
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+            }).toUpperCase();
+            document.getElementById('live-ist-clock').textContent = `${timeStr} IST`;
+        }
+
+        function renderShloka() {
+            const s = SHLOKAS[currentShlokaIdx];
+            document.getElementById('shloka-ref').textContent = s.ref;
+            document.getElementById('shloka-sanskrit').textContent = s.sanskrit;
+            document.getElementById('shloka-translit').textContent = s.translit;
+            document.getElementById('shloka-meaning').textContent = s.meaning;
+        }
+
+        function nextShloka() {
+            currentShlokaIdx = (currentShlokaIdx + 1) % SHLOKAS.length;
+            renderShloka();
+        }
+
+        // ==========================================
+        // SECTION 1: DAILY TASKS
+        // ==========================================
+        function renderDailyTasks() {
+            const tbody = document.getElementById('daily-tasks-body');
+            const ist = getISTDate();
+            const currentMins = ist.getHours() * 60 + ist.getMinutes();
+
+            let completedCount = 0;
+            tbody.innerHTML = '';
+
+            dailyTasks.forEach((t, idx) => {
+                if (t.completed) completedCount++;
+                const startMins = timeToMinutes(t.start);
+                const endMins = timeToMinutes(t.end);
+
+                let statusBadge = '';
+                if (t.completed) {
+                    statusBadge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-peacock-500/20 text-peacock-300 border border-peacock-500/30">Completed</span>`;
+                } else if (startMins !== -1 && endMins !== -1 && currentMins >= startMins && currentMins <= endMins) {
+                    statusBadge = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-peacock-500 text-slate-950 status-live-pulse">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-950"></span> LIVE
+                    </span>`;
+                } else if (startMins !== -1 && currentMins < startMins) {
+                    statusBadge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30">Upcoming</span>`;
+                } else {
+                    statusBadge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-500/15 text-rose-300 border border-rose-500/30">Please update</span>`;
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = `hover:bg-white/[0.02] transition ${t.completed ? 'opacity-60' : ''}`;
+                tr.innerHTML = `
+                    <td class="py-3 px-4 text-center">
+                        <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleTask(${idx})"
+                            class="w-4 h-4 rounded border-slate-600 bg-vrindavan-900 text-peacock-500 focus:ring-peacock-500 cursor-pointer accent-emerald-500">
+                    </td>
+                    <td class="py-3 px-4 font-mono text-xs text-slate-300 whitespace-nowrap">${t.start} – ${t.end}</td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-vrindavan-700 text-flute-300 border border-white/5">${t.subject}</span>
+                    </td>
+                    <td class="py-3 px-4 text-slate-200 ${t.completed ? 'line-through text-slate-400' : ''}">${t.task}</td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">${statusBadge}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('tasks-summary').textContent = `${completedCount} / ${dailyTasks.length} Completed`;
+        }
+
+        function toggleTask(idx) {
+            dailyTasks[idx].completed = !dailyTasks[idx].completed;
+            renderDailyTasks();
+        }
+
+        // ==========================================
+        // SECTION 2: TEST SERIES
+        // ==========================================
+        function renderTestSeries() {
+            const tbody = document.getElementById('test-series-body');
+            const ist = getISTDate();
+            const todayMidnight = new Date(ist.getFullYear(), ist.getMonth(), ist.getDate()).getTime();
+
+            tbody.innerHTML = '';
+
+            mockTests.forEach((test, idx) => {
+                const [y, m, d] = (test.date || '').split('-').map(Number);
+                const testDateObj = new Date(y, m - 1, d);
+                const diffMs = testDateObj.getTime() - todayMidnight;
+                const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+                let marksCell = '';
+                let statusCell = '';
+
+                if (diffDays > 0) {
+                    marksCell = `<span class="text-slate-500 text-xs">—</span>`;
+                    statusCell = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 font-mono">In ${diffDays} day${diffDays === 1 ? '' : 's'}</span>`;
+                } else if (diffDays === 0) {
+                    marksCell = `<span class="text-slate-400 text-xs">Pending</span>`;
+                    statusCell = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-peacock-500 text-slate-950 status-live-pulse">TODAY</span>`;
+                } else {
+                    if (test.marks && test.marks.trim() !== '') {
+                        marksCell = `<span class="font-mono font-semibold text-peacock-300">${test.marks}</span>`;
+                        statusCell = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-peacock-500/15 text-peacock-300 border border-peacock-500/30">Recorded</span>`;
+                    } else {
+                        marksCell = `
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="mark-input-${idx}" placeholder="e.g. 180/300"
+                                    class="w-24 px-2 py-1 rounded bg-vrindavan-900 border border-amber-500/40 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-flute-400">
+                                <button onclick="saveTestMark(${idx})" class="px-2 py-1 rounded bg-flute-500 hover:bg-flute-400 text-slate-950 text-[10px] font-bold transition">Save</button>
+                            </div>
+                        `;
+                        statusCell = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">Please update marks</span>`;
+                    }
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-white/[0.02] transition';
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-medium text-slate-200">${test.name}</td>
+                    <td class="py-3 px-4 font-mono text-xs text-slate-300 whitespace-nowrap">${test.date}</td>
+                    <td class="py-3 px-4 font-mono text-xs text-slate-400 whitespace-nowrap">${test.time}</td>
+                    <td class="py-3 px-4 whitespace-nowrap">${marksCell}</td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">${statusCell}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function saveTestMark(idx) {
+            const val = document.getElementById(`mark-input-${idx}`).value.trim();
+            if (!val) {
+                showToast('Please enter a score before saving.');
+                return;
+            }
+            mockTests[idx].marks = val;
+            renderTestSeries();
+            showToast('Mock test marks updated.');
+        }
+
+        // ==========================================
+        // SECTION 3: PCM CHAPTER TRACKER
+        // ==========================================
+        function renderPCM() {
+            const grid = document.getElementById('pcm-grid');
+            grid.innerHTML = '';
+
+            const subjects = ['Physics', 'Chemistry', 'Mathematics'];
+            subjects.forEach(subj => {
+                const chapters = pcmData[subj];
+                const completed = chapters.filter(c => c.status === 'completed').length;
+                const inProg = chapters.filter(c => c.status === 'inprogress').length;
+                const pct = Math.round(((completed + inProg * 0.5) / chapters.length) * 100);
+
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl p-5 flex flex-col';
+
+                const itemsHTML = chapters.map((ch, i) => {
+                    let pillStyle = 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+                    let pillLabel = 'Backlog';
+                    if (ch.status === 'inprogress') {
+                        pillStyle = 'bg-flute-500/15 text-flute-300 border-flute-500/30';
+                        pillLabel = 'In Progress';
+                    } else if (ch.status === 'completed') {
+                        pillStyle = 'bg-peacock-500/20 text-peacock-300 border-peacock-500/30';
+                        pillLabel = 'Completed';
+                    }
+
+                    return `
+                        <div class="flex items-center justify-between gap-2 py-2 border-b border-white/5 last:border-0">
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-mono text-slate-500 mr-1">[${ch.year}]</span>
+                                <span class="text-xs text-slate-200 ${ch.status === 'completed' ? 'line-through text-slate-400' : ''}">${ch.name}</span>
+                            </div>
+                            <button onclick="cycleChapterStatus('${subj}', ${i})"
+                                class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold border transition active:scale-95 ${pillStyle}">
+                                ${pillLabel}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="mb-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <h3 class="font-semibold text-sm text-slate-100">${subj}</h3>
+                            <span class="font-mono text-xs text-peacock-400 font-semibold">${pct}%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-vrindavan-900 overflow-hidden border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-peacock-600 to-flute-400 transition-all duration-300" style="width: ${pct}%"></div>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-1">${completed}/${chapters.length} Completed &bull; Click pills to cycle</p>
+                    </div>
+                    <div class="space-y-0.5 max-h-72 overflow-y-auto pr-1">
+                        ${itemsHTML}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function cycleChapterStatus(subj, idx) {
+            const ch = pcmData[subj][idx];
+            if (ch.status === 'backlog') ch.status = 'inprogress';
+            else if (ch.status === 'inprogress') ch.status = 'completed';
+            else ch.status = 'backlog';
+            renderPCM();
+        }
+
+        // ==========================================
+        // SECTION 4: BREAK TIMER & PLAYER
+        // ==========================================
+        function updateTimerDisplay() {
+            const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const s = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${m}:${s}`;
+        }
+
+        function setBreakTimer(mins) {
+            pauseBreakTimer();
+            timerTotalSeconds = mins * 60;
+            timerSeconds = timerTotalSeconds;
+            updateTimerDisplay();
+            showToast(`Break timer set to ${mins} minutes.`);
+        }
+
+        function toggleBreakTimer() {
+            if (isTimerRunning) pauseBreakTimer();
+            else startBreakTimer();
+        }
+
+        function startBreakTimer() {
+            if (timerSeconds <= 0) timerSeconds = timerTotalSeconds;
+            isTimerRunning = true;
+            document.getElementById('timer-toggle-btn').textContent = 'Pause';
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                updateTimerDisplay();
+                if (timerSeconds <= 0) {
+                    pauseBreakTimer();
+                    showToast('Break complete! Time to return to your Sankalpa.');
+                }
+            }, 1000);
+        }
+
+        function pauseBreakTimer() {
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('timer-toggle-btn').textContent = 'Start';
+        }
+
+        function resetBreakTimer() {
+            pauseBreakTimer();
+            timerSeconds = timerTotalSeconds;
+            updateTimerDisplay();
+        }
+
+        function toggleYouTubePlayer() {
+            const wrapper = document.getElementById('youtube-wrapper');
+            const btn = document.getElementById('player-toggle-btn');
+            if (wrapper.classList.contains('hidden')) {
+                wrapper.classList.remove('hidden');
+                btn.textContent = 'Hide Player';
+            } else {
+                wrapper.classList.add('hidden');
+                btn.textContent = 'Show Player';
+            }
+        }
+
+        // ==========================================
+        // GOOGLE SHEET LIVE SYNC (GViz JSON)
+        // ==========================================
+        const AUTO_SYNC_INTERVAL_SEC = 30;
+        let autoSyncRemaining = AUTO_SYNC_INTERVAL_SEC;
+        let isAutoSyncEnabled = true;
+        let autoSyncTickId = null;
+
+        function updateAutoSyncUI() {
+            const label = document.getElementById('auto-sync-countdown');
+            const toggleBtn = document.getElementById('auto-sync-toggle-btn');
+            const dot = document.getElementById('auto-sync-indicator');
+            if (!label || !toggleBtn || !dot) return;
+
+            if (isAutoSyncEnabled) {
+                label.textContent = `Auto-sync in ${autoSyncRemaining}s`;
+                toggleBtn.textContent = 'Pause';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-peacock-400';
+            } else {
+                label.textContent = 'Auto-sync paused';
+                toggleBtn.textContent = 'Resume';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-500';
+            }
+        }
+
+        function resetAutoSyncTimer() {
+            autoSyncRemaining = AUTO_SYNC_INTERVAL_SEC;
+            updateAutoSyncUI();
+        }
+
+        function toggleAutoSync() {
+            isAutoSyncEnabled = !isAutoSyncEnabled;
+            if (isAutoSyncEnabled) {
+                autoSyncRemaining = AUTO_SYNC_INTERVAL_SEC;
+                showToast('Auto-sync resumed (every 30s).');
+            } else {
+                showToast('Auto-sync paused.');
+            }
+            updateAutoSyncUI();
+        }
+
+        function startAutoSyncLoop() {
+            if (autoSyncTickId) clearInterval(autoSyncTickId);
+            autoSyncRemaining = AUTO_SYNC_INTERVAL_SEC;
+            updateAutoSyncUI();
+            autoSyncTickId = setInterval(() => {
+                if (!isAutoSyncEnabled) return;
+                autoSyncRemaining--;
+                if (autoSyncRemaining <= 0) {
+                    syncGoogleSheet(false);
+                    autoSyncRemaining = AUTO_SYNC_INTERVAL_SEC;
+                }
+                updateAutoSyncUI();
+            }, 1000);
+        }
+
+        async function fetchSheetTab(tabName) {
+            const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(tabName)}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const text = await res.text();
+            const jsonStr = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+            return JSON.parse(jsonStr);
+        }
+
+        async function syncGoogleSheet(isManual = false) {
+            if (isManual) resetAutoSyncTimer();
+            const badge = document.getElementById('sync-status-badge');
+            const icon = document.getElementById('sync-icon');
+            if (icon) icon.classList.add('animate-spin');
+            if (badge) {
+                badge.textContent = 'Syncing...';
+                badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30';
+            }
+
+            try {
+                const [tasksRes, testsRes] = await Promise.all([
+                    fetchSheetTab('Daily_Tasks'),
+                    fetchSheetTab('Upcoming_Mock_Test')
+                ]);
+
+                // Parse Daily_Tasks if valid rows exist
+                if (tasksRes?.table?.rows?.length) {
+                    const parsedTasks = tasksRes.table.rows
+                        .map(r => r.c.map(c => (c ? (c.f ?? c.v ?? '') : '')))
+                        .filter(cols => cols.some(Boolean))
+                        .map(cols => {
+                            const timeRange = String(cols[0] || '').split('-');
+                            return {
+                                start: (timeRange[0] || '06:00').trim(),
+                                end: (timeRange[1] || '07:00').trim(),
+                                subject: String(cols[1] || 'Study'),
+                                task: String(cols[2] || 'Task'),
+                                completed: String(cols[3] || '').toLowerCase().includes('done')
+                            };
+                        });
+                    if (parsedTasks.length) dailyTasks = parsedTasks;
+                }
+
+                // Parse Upcoming_Mock_Test if valid rows exist
+                if (testsRes?.table?.rows?.length) {
+                    const parsedTests = testsRes.table.rows
+                        .map(r => r.c.map(c => (c ? (c.f ?? c.v ?? '') : '')))
+                        .filter(cols => cols[0])
+                        .map(cols => ({
+                            name: String(cols[0]),
+                            date: String(cols[1] || ''),
+                            time: String(cols[2] || '09:00 - 12:00'),
+                            marks: String(cols[3] || '')
+                        }));
+                    if (parsedTests.length) mockTests = parsedTests;
+                }
+
+                renderDailyTasks();
+                renderTestSeries();
+
+                badge.textContent = 'Live Synced';
+                badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-peacock-500/20 text-peacock-300 border border-peacock-500/30';
+                if (isManual) showToast('Synced live with PA Command Center Sheet.');
+            } catch (err) {
+                badge.textContent = 'Snapshot Mode';
+                badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30';
+                if (isManual) showToast('Using offline snapshot (check Sheet sharing permissions).');
+            } finally {
+                if (icon) icon.classList.remove('animate-spin');
+            }
+        }
+
+        // ==========================================
+        // INITIALIZE ON LOAD
+        // ==========================================
+        window.addEventListener('load', () => {
+            updateClock();
+            setInterval(updateClock, 1000);
+            renderShloka();
+            renderDailyTasks();
+            renderTestSeries();
+            renderPCM();
+            updateTimerDisplay();
+            // Refresh task statuses every minute
+            setInterval(renderDailyTasks, 60000);
+            // Start 30-second Google Sheet auto-sync loop
+            startAutoSyncLoop();
+        });
+    </script>
+</body>
+</html>
